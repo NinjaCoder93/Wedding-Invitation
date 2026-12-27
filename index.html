@@ -84,33 +84,27 @@ form .btn{margin:6px 0 0}
 /* ============ EDIT ONLY THIS BLOCK. Empty "" or [] = that part disappears. ============ */
 const DATA = {
   video: "https://res.cloudinary.com/fsvloqli/video/upload/fl_original/v1798231831/haveli.mp4", // online already, keep this address
-  first:  { name: "Darshil", family: "Son of Late Heenaben & A.Sau. Truptiben & Shri Mahendrakumar Ujamshibhai Thakkar" },
-  second: { name: "Jeel", family: "Daughter of A.Sau. Rekhaben & Shri Bhaveshbhai Vinaykant Rachchh (Veraval)" },
+  first:  { name: "Jeel", family: "(D/O Bhavesh Rachchh & Rekha Rachchh)" },
+  second: { name: "Darshil", family: "(S/o Mahendrakumar Ujamshibhai Thakkar & Trupti Mahendra Thakkar)" },
   shloka: "॥ श्री गणेशाय नमः ॥",
-  blessings: ["Late Ujamshibhai Nagardas Thakkar Parivar", "Mahendrakumar Ujamshibhai Thakkar Parivar"],
-  invite: "cordially invite you to celebrate the wedding of our beloved children",
-  date: "2027-02-11", time: "09:00", utcOffset: "+05:30",
-  weddingTitle: "Hast Melap", weddingNote: "Shubh Choghadiya, Morning (Maha Sud 5)",
-  venue: { name: "Shree Lohana Mahajan Wadi", address: "Opposite Bala Hanuman, Vadipara, Surendranagar", maps: "" },
+  blessings: [],
+  invite: "Rachchh Family invites you to the wedding celebration of",
+  date: "2027-02-10", time: "14:00", utcOffset: "+05:30",
+  weddingTitle: "Hast Medap", weddingNote: "2:00 pm to 5:00 pm",
+  venue: { name: "Umiya Atithi Gruh", address: "Somnath Bypass Road, Mithapur Road, Hiran nadi na kathe, Somnath, Veraval", maps: "" },
   // scene: "day" (haldi courtyard), "night" (sangeet terrace), "after" (mandap, after the wedding). Leave out to choose automatically.
   functions: [
-    { name: "Ganesh Sthapan", date: "2027-02-10", time: "15:30", place: "", dress: "", scene: "day" },
-    { name: "Mandap Muhurat", date: "2027-02-10", time: "16:30", place: "", dress: "", scene: "day" },
-    { name: "Haldi", date: "2027-02-10", time: "17:00", place: "", dress: "", scene: "day" },
-    { name: "Bhojan Samarambh", date: "2027-02-10", time: "19:30", place: "Shree Lohana Mahajan Wadi, Opp. Bala Hanuman, Vadipara, Surendranagar", dress: "", scene: "night" },
-    { name: "Jaan Prasthan", date: "2027-02-10", time: "21:30", place: "", dress: "", scene: "night" }
+    { name: "Sanji & Mandap Muhurat", date: "2027-02-09", time: "16:00", place: "till 6:00 pm · Lila Shah Baugh Vandi, Bihari Nagar, Dabour Road, Veraval", dress: "", scene: "day" },
+    { name: "Haldi", date: "2027-02-09", time: "18:00", place: "till 7:00 pm · Lila Shah Baugh Vandi, Bihari Nagar, Dabour Road, Veraval", dress: "", scene: "day" },
+    { name: "Engagement", date: "2027-02-10", time: "10:30", place: "till 12:00 noon · Umiya Atithi Gruh, Somnath Bypass Road, Mithapur Road, Hiran nadi na kathe, Somnath, Veraval", dress: "", scene: "day" },
+    { name: "Jaan Agman", date: "2027-02-10", time: "13:00", place: "Umiya Atithi Gruh, Somnath Bypass Road, Mithapur Road, Hiran nadi na kathe, Somnath, Veraval", dress: "", scene: "day" }
   ],
   story: "", photos: [],
-  notes: [
-    "Residence: Mahendrakumar Ujamshibhai Thakkar, 5, Kalyannagar Society, Nava Junction Road, Surendranagar - 363001",
-    "Contact: 98791 39300, 93166 43731",
-    "Mosal Paksh: G.Sw. Shardaben Chandulal Pujara, Shri Harikrishnabhai Chandulal Pujara, Shri Girishbhai Chandulal Pujara, Shri Kaushalbhai Chandulal Pujara",
-    "Darshanabhilashi: Jesika Himanshukumar Manseta, Himanshukumar Dilipbhai Manseta, Monika Udaykumar Bhide, Udaykumar Nitinbhai Bhide"
-  ],
-  rsvp: { whatsapp: "919879139300", by: "" },
+  notes: [],
+  rsvp: { whatsapp: "", by: "" },
   music: "",
-  closing: "With love, the Thakkar & Shachha families", hashtag: "",
-  words: { and: "and", blessings: "With the blessings of", open: "Scroll to open the doors", countdown: "Until we say yes",
+  closing: "With love, the Rachchh family", hashtag: "",
+  words: { and: "with", blessings: "With the blessings of", open: "Scroll to open the doors", countdown: "Until we say yes",
     days: "days", hours: "hours", minutes: "minutes", seconds: "seconds", functions: "The celebrations", dress: "Wear", story: "Our story", photos: "The two of us",
     venue: "Where", directions: "Get directions", calendar: "Add to calendar", notes: "Good to know", rsvp: "Will you come?", rsvpBy: "Please reply by",
     yourName: "Your name", answer: "Your answer", guests: "How many of you", yes: "Yes, we will be there", no: "Sorry, we can't make it", send: "Send on WhatsApp", locale: "en-IN" }
@@ -140,7 +134,7 @@ const fnCards = s => { const l = DATA.functions.filter(f => sceneOf(f) === s), n
   for (let i = 0; i < l.length; i += n) out.push(l.slice(i, i + n).map(f => fnHtml(f, n)).join('<div class="gap"></div>')); return { list: out, two: n > 1 }; };
 const D = fnCards("day"), N = fnCards("night"), R = fnCards("after");
 const blessed = DATA.blessings.length ? p("small", W.blessings) + DATA.blessings.map(b => p("big gap", b)).join("") : "";
-const couple = (blessed ? "" : p("small", DATA.invite)) + names + (A.family || B.family ? `<div class="gap"></div>` + p("small", A.family) + p("small", B.family) : "");
+const couple = (blessed ? "" : p("small", DATA.invite)) + `<div class="${nameCls} write">${esc(A.name)}</div>` + p("small", A.family) + `<span class="and">${esc(W.and)}</span><div class="${nameCls} write">${esc(B.name)}</div>` + p("small", B.family);
 const wedding = `<div class="fn write">${esc(DATA.weddingTitle)}</div>` + p("big", longDay(DATA.date)) + p("small", DATA.weddingNote || clock(DATA.time)) + p("small gap", DATA.venue.name);
 const SCENES = [
   { at: [0, .25],       cards: [""] },
@@ -230,8 +224,6 @@ const count = when && when > Date.now() ? `<div class="count">${["days", "hours"
 const phone = String(DATA.rsvp.whatsapp || "").replace(/\D/g, "").replace(/^0+/, "").replace(/^(\d{10})$/, "91$1");
 const form = phone ? `<form id="rsvp"><label>${esc(W.yourName)}<input id="r-name" autocomplete="name" required></label><label>${esc(W.guests)}<select id="r-n">${[1, 2, 3, 4, 5, 6, 7, 8].map(n => `<option>${n}</option>`).join("")}</select></label><label>${esc(W.answer)}<select id="r-a"><option>${esc(W.yes)}</option><option>${esc(W.no)}</option></select></label><button class="btn">${esc(W.send)}</button></form>` : "";
 const blocks = [
-  sec(W.countdown, count + (when ? `<button class="btn line" id="ics">${esc(W.calendar)}</button>` : "")),
-  sec(W.functions, list),
   sec(W.story, p("", DATA.story)),
   sec(W.photos, DATA.photos.length ? `<div class="photos">${DATA.photos.map(s => `<img src="${esc(s)}" alt="${esc(both)}" loading="lazy">`).join("")}</div>` : ""),
   sec(W.venue, map ? p("big", V.name) + p("", V.address) + `<a class="btn" href="${esc(map)}" target="_blank" rel="noopener">${esc(W.directions)}</a>` : ""),
@@ -241,12 +233,6 @@ const blocks = [
 $("sheet").innerHTML = `<svg class="arch" viewBox="0 0 390 96" aria-hidden="true"><path d="M0 96V60q22 2 28-14q24 6 34-12q26 6 38-10q28 6 44-8q30 2 51-16q21 18 51 16q16 14 44 8q12 16 38 10q10 18 34 12q6 16 28 14v36z" fill="${blocks.length ? "#fbf1e2" : "#8f1450"}"/></svg>
 ${blocks.length ? `<div class="paper">${blocks.join(toran)}</div>` : ""}
 <div class="end">${names}${p("gap", DATA.closing)}${p("gap", DATA.hashtag)}</div>`;
-if (count) { const tick = () => { let s = Math.max(0, (when - Date.now()) / 1000 | 0); for (const [k, n] of [["days", 86400], ["hours", 3600], ["minutes", 60], ["seconds", 1]]) { $("c-" + k).textContent = s / n | 0; s %= n; } }; tick(); setInterval(tick, 1000); }
-if (when) $("ics").onclick = () => {
-  const z = d => d.toISOString().replace(/[-:]|\.\d+/g, ""), t = s => String(s).replace(/([,;\\])/g, "\\$1");
-  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//wedding//invite//EN", "BEGIN:VEVENT", `UID:${z(when)}-wedding`, `DTSTAMP:${z(new Date())}`, ...(DATA.time ? [`DTSTART:${z(when)}`, `DTEND:${z(new Date(+when + 144e5))}`] : [`DTSTART;VALUE=DATE:${DATA.date.replace(/-/g, "")}`]), `SUMMARY:${t(both)} wedding`, `LOCATION:${t([V.name, V.address].filter(Boolean).join(", "))}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
-  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.download = "wedding.ics"; a.click();
-};
 if (form) $("rsvp").onsubmit = e => { e.preventDefault(); const yes = $("r-a").selectedIndex === 0;
   location.href = `https://wa.me/${phone}?text=` + encodeURIComponent(`${both}\n${$("r-name").value}: ${$("r-a").value}` + (yes ? `\n${W.guests}: ${$("r-n").value}` : "")); };
 if (DATA.music) { const au = new Audio(DATA.music), b = document.createElement("button"); au.loop = true; b.className = "song"; b.textContent = "♪"; b.setAttribute("aria-label", "Play or pause music");
