@@ -31,6 +31,7 @@ body{font:17px/1.55 Marcellus,"Tiro Devanagari Hindi",Georgia,serif;color:var(--
 .big{font-size:clamp(21px,calc(var(--t)*.07),36px);line-height:1.2;text-wrap:balance}
 .fn{font-family:"Imperial Script","Rozha One",cursive;font-size:clamp(44px,calc(var(--t)*.15),80px);line-height:1.05;color:var(--rani)}
 .night .fn{color:#ffd894}
+.melap-image{display:block;width:auto;height:min(36svh,280px);max-width:76%;object-fit:contain;margin:12px auto;border:2px solid rgba(255,232,207,.9);border-radius:16px;box-shadow:0 6px 20px rgba(44,20,38,.22)}
 .small{font-size:clamp(15px,calc(var(--t)*.042),18px);text-wrap:balance}.bless .big{font-size:clamp(20px,calc(var(--t)*.055),28px)}.bless p{max-width:270px;margin-inline:auto}.bless .gap{margin-top:9px}.gap{margin-top:12px}
 .two .fn{font-size:clamp(38px,calc(var(--t)*.11),60px)}
 .hint{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 13svh);text-align:center}
@@ -141,7 +142,7 @@ const fnCards = s => { const l = DATA.functions.filter(f => sceneOf(f) === s), n
 const D = fnCards("day"), N = fnCards("night"), R = fnCards("after");
 const blessed = DATA.blessings.length ? p("small", W.blessings) + DATA.blessings.map(b => p("big gap", b)).join("") : "";
 const couple = (blessed ? "" : p("small", DATA.invite)) + names + (A.family || B.family ? `<div class="gap"></div>` + p("small", A.family) + p("small", B.family) : "");
-const wedding = `<div class="fn write">${esc(DATA.weddingTitle)}</div>` + p("big", longDay(DATA.date)) + p("small", DATA.weddingNote || clock(DATA.time)) + p("small gap", DATA.venue.name);
+const wedding = `<div class="fn write">${esc(DATA.weddingTitle)}</div>` + `<img class="melap-image" src="images/darshil-jeel-hast-melap.png" alt="Illustration of Darshil and Jeel dressed for their wedding">` + p("big", longDay(DATA.date)) + p("small", DATA.weddingNote || clock(DATA.time)) + p("small gap", DATA.venue.name);
 const SCENES = [
   { at: [0, .25],       cards: [""] },
   { at: [3.65, 3.95],   cards: [p("hi", DATA.shloka) + ""] },
