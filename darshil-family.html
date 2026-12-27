@@ -142,7 +142,7 @@ const fnCards = s => { const l = DATA.functions.filter(f => sceneOf(f) === s), n
 const D = fnCards("day"), N = fnCards("night"), R = fnCards("after");
 const blessed = DATA.blessings.length ? p("small", W.blessings) + DATA.blessings.map(b => p("big gap", b)).join("") : "";
 const couple = (blessed ? "" : p("small", DATA.invite)) + names + (A.family || B.family ? `<div class="gap"></div>` + p("small", A.family) + p("small", B.family) : "");
-const wedding = `<div class="fn write">${esc(DATA.weddingTitle)}</div>` + `<img class="melap-image" src="images/darshil-jeel-hast-melap.png" alt="Illustration of Darshil and Jeel dressed for their wedding">` + p("big", longDay(DATA.date)) + p("small", DATA.weddingNote || clock(DATA.time)) + p("small gap", DATA.venue.name);
+const wedding = `<div class="fn write">${esc(DATA.weddingTitle)}</div>` + `<img class="melap-image" src="images/darshil-jeel-hast-melap.jpg" alt="Darshil and Jeel seated for their Hast Melap ceremony">` + p("big", longDay(DATA.date)) + p("small", DATA.weddingNote || clock(DATA.time)) + p("small gap", DATA.venue.name);
 const SCENES = [
   { at: [0, .25],       cards: [""] },
   { at: [3.65, 3.95],   cards: [p("hi", DATA.shloka) + ""] },
