@@ -37,10 +37,11 @@ body{font:17px/1.55 Marcellus,"Tiro Devanagari Hindi",Georgia,serif;color:var(--
 .melap-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;padding:0 24px calc(env(safe-area-inset-bottom) + 12svh);color:var(--cream);background:linear-gradient(transparent 45%,rgba(44,20,38,.78) 100%);text-shadow:0 2px 10px rgba(44,20,38,.75)}
 .melap-overlay .fn{color:#ffd894}
 .event-hero{position:absolute;inset:0;overflow:hidden}
-.event-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.event-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.035);transform-origin:center}
 .event-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,246,230,.94),rgba(255,246,230,.78) 24%,rgba(255,246,230,.08) 48%,transparent 60%)}
 .event-hero.engagement::after{background:none}
-.card.event-scene{inset:0;padding:0}
+.card.event-scene{inset:0;padding:0;background:transparent}
+.card.event-scene::before{display:none}
 .event-copy{position:absolute;z-index:1;top:calc(env(safe-area-inset-top) + 7svh);left:20px;right:20px;text-align:center;color:var(--wine);text-shadow:0 1px 5px rgba(255,246,230,.55)}
 .event-copy .fn{color:var(--rani)}
 .engagement-copy{top:19%;left:13%;right:13%;text-shadow:none}
@@ -196,11 +197,17 @@ SCENES.forEach((s, i) => {
     el.className = "card" + (s.night ? " night" : "") + (s.two ? " two" : "") + (s.melap && k === 0 ? " melap" : ""); el.innerHTML = html;
     if (el.querySelector(".event-hero")) el.classList.add("event-scene");
     stage.append(el);
-    tl.set(el, { visibility: "visible" }, at - 16).fromTo(el, { opacity: 0 }, { opacity: 1, duration: 10 }, at - 16);
-    const kids = [...el.children];
-    tl.fromTo(kids, { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 12, stagger: 2.5, ease: "power2.out" }, at - 14);
+    const eventScene = el.classList.contains("event-scene"), fade = eventScene ? 20 : 10;
+    tl.set(el, { visibility: "visible" }, at - 16).fromTo(el, { opacity: 0 }, { opacity: 1, duration: fade }, at - 16);
+    if (eventScene) {
+      tl.fromTo(el.querySelector(".event-hero img"), { opacity: 0, scale: 1.035 }, { opacity: 1, scale: 1, duration: 26, ease: "power1.out" }, at - 16);
+      tl.fromTo(el.querySelector(".event-copy"), { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 18, ease: "power2.out" }, at - 8);
+    } else {
+      const kids = [...el.children];
+      tl.fromTo(kids, { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 12, stagger: 2.5, ease: "power2.out" }, at - 14);
+    }
     el.querySelectorAll(".write").forEach((n, j) => tl.fromTo(n, { clipPath: "inset(-20% 100% -20% 0%)" }, { clipPath: "inset(-20% -10% -20% 0%)", duration: 22, ease: "power1.inOut" }, at - 10 + j * 9));
-    if (!end) tl.to(el, { opacity: 0, y: -26, duration: 12 }, at + HOLD - 28).set(el, { visibility: "hidden" }, at + HOLD - 16);
+    if (!end) tl.to(el, { opacity: 0, y: eventScene ? 0 : -26, duration: eventScene ? 20 : 12 }, at + HOLD - 28).set(el, { visibility: "hidden" }, at + HOLD - 8);
   });
   y += hold;
 });
