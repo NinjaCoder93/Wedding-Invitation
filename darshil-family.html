@@ -39,9 +39,19 @@ body{font:17px/1.55 Marcellus,"Tiro Devanagari Hindi",Georgia,serif;color:var(--
 .event-hero{position:absolute;inset:0;overflow:hidden}
 .event-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .event-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,246,230,.94),rgba(255,246,230,.78) 24%,rgba(255,246,230,.08) 48%,transparent 60%)}
+.event-hero.engagement::after{background:none}
 .card.event-scene{inset:0;padding:0}
 .event-copy{position:absolute;z-index:1;top:calc(env(safe-area-inset-top) + 7svh);left:20px;right:20px;text-align:center;color:var(--wine);text-shadow:0 1px 5px rgba(255,246,230,.55)}
 .event-copy .fn{color:var(--rani)}
+.engagement-copy{top:19%;left:13%;right:13%;text-shadow:none}
+.engagement-label{font-size:clamp(12px,calc(var(--w)*.035),16px);letter-spacing:.14em;line-height:1.35}
+.engagement-invite{margin-top:clamp(10px,2svh,20px);font-size:clamp(11px,calc(var(--w)*.03),14px);letter-spacing:.035em;line-height:1.4}
+.engagement-names{margin:clamp(8px,1.5svh,15px) 0;color:var(--rani);font:clamp(48px,calc(var(--w)*.145),66px)/.82 "Imperial Script","Rozha One",cursive}
+.engagement-names span{display:block}
+.engagement-names i{display:block;margin:5px 0;font:italic 20px/1 Marcellus,Georgia,serif;color:var(--gold)}
+.engagement-date{font-size:clamp(20px,calc(var(--w)*.064),28px);line-height:1.2}
+.engagement-time,.engagement-place{font-size:clamp(12px,calc(var(--w)*.034),15px);line-height:1.4}
+.engagement-place{margin-top:clamp(7px,1.2svh,12px)}
 .small{font-size:clamp(15px,calc(var(--t)*.042),18px);text-wrap:balance}.bless .big{font-size:clamp(20px,calc(var(--t)*.055),28px)}.bless p{max-width:270px;margin-inline:auto}.bless .gap{margin-top:9px}.gap{margin-top:12px}
 .two .fn{font-size:clamp(38px,calc(var(--t)*.11),60px)}
 .hint{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 13svh);text-align:center}
@@ -146,10 +156,16 @@ $("mono").textContent = `${[...A.name][0]} & ${[...B.name][0]}`;
 /* 1. cards: every scene of the film has a resting place [from, to] in seconds */
 const sceneOf = f => f.scene || (/reception|after ?party|vidaa?i|griha/i.test(f.name) ? "after"
   : /haldi|meh[ea]?n?di|pu?o?ja|poojan|tilak|chaak|mayra|bhaat|mandap|ganesh/i.test(f.name) || (f.time && f.time < "17:00") ? "day" : "night");
-const eventScene = f => /engagement|ring/i.test(f.name) ? ["engagement", "images/engagement-scene.svg", "A couple exchanging rings beneath a flower-covered palace arch"]
+const eventScene = f => /engagement|ring/i.test(f.name) ? ["engagement", "images/engagement-invitation.png", "A couple in a lotus-framed wedding invitation illustration"]
   : /jaan\s*agman|baraat/i.test(f.name) ? ["jaan-agman", "images/jaan-agman-scene.svg", "The groom arrives on horseback through the decorated haveli gates"] : null;
 const fnHtml = (f, n) => {
   const scene = eventScene(f), details = p("big", longDay(f.date)) + p("small", [clock(f.time), f.place].filter(Boolean).join(", "));
+  if (scene?.[0] === "engagement") {
+    const placeParts = (f.place || "").split("·").map(part => part.trim()).filter(Boolean);
+    const note = placeParts.length > 1 ? placeParts[0] : "";
+    const place = placeParts.length > 1 ? placeParts.slice(1).join(", ") : placeParts[0] || "";
+    return `<div class="event-hero engagement"><img src="${scene[1]}" alt="${scene[2]}"><div class="event-copy engagement-copy"><div class="engagement-label">ENGAGEMENT CEREMONY</div><div class="engagement-invite">YOU ARE INVITED TO THE ENGAGEMENT OF</div><div class="engagement-names"><span>${esc(A.name)}</span><i>&amp;</i><span>${esc(B.name)}</span></div>${p("engagement-date", longDay(f.date))}${p("engagement-time", [clock(f.time), note].filter(Boolean).join(" · "))}${p("engagement-place", place)}</div></div>`;
+  }
   return scene
     ? `<div class="event-hero ${scene[0]}"><img src="${scene[1]}" alt="${scene[2]}"><div class="event-copy"><div class="fn write">${esc(f.name)}</div>${details}</div></div>`
       + (n > 1 ? "" : p("small", f.dress && `${W.dress}: ${f.dress}`))
