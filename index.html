@@ -31,7 +31,11 @@ body{font:17px/1.55 Marcellus,"Tiro Devanagari Hindi",Georgia,serif;color:var(--
 .big{font-size:clamp(21px,calc(var(--t)*.07),36px);line-height:1.2;text-wrap:balance}
 .fn{font-family:"Imperial Script","Rozha One",cursive;font-size:clamp(44px,calc(var(--t)*.15),80px);line-height:1.05;color:var(--rani)}
 .night .fn{color:#ffd894}
-.melap-image{display:block;width:auto;height:min(36svh,280px);max-width:76%;object-fit:contain;margin:12px auto;border:2px solid rgba(255,232,207,.9);border-radius:16px;box-shadow:0 6px 20px rgba(44,20,38,.22)}
+.melap-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;border:0;border-radius:0;box-shadow:none}
+.card.melap{inset:0;padding:0}
+.melap-hero{position:absolute;inset:0;overflow:hidden}
+.melap-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;padding:0 24px calc(env(safe-area-inset-bottom) + 12svh);color:var(--cream);background:linear-gradient(transparent 45%,rgba(44,20,38,.78) 100%);text-shadow:0 2px 10px rgba(44,20,38,.75)}
+.melap-overlay .fn{color:#ffd894}
 .small{font-size:clamp(15px,calc(var(--t)*.042),18px);text-wrap:balance}.bless .big{font-size:clamp(20px,calc(var(--t)*.055),28px)}.bless p{max-width:270px;margin-inline:auto}.bless .gap{margin-top:9px}.gap{margin-top:12px}
 .two .fn{font-size:clamp(38px,calc(var(--t)*.11),60px)}
 .hint{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 13svh);text-align:center}
@@ -136,14 +140,14 @@ const fnCards = s => { const l = DATA.functions.filter(f => sceneOf(f) === s), n
 const D = fnCards("day"), N = fnCards("night"), R = fnCards("after");
 const blessed = DATA.blessings.length ? p("small", W.blessings) + DATA.blessings.map(b => p("big gap", b)).join("") : "";
 const couple = (blessed ? "" : p("small", DATA.invite)) + `<div class="${nameCls} write">${esc(A.name)}</div>` + p("small", A.family) + `<span class="and">${esc(W.and)}</span><div class="${nameCls} write">${esc(B.name)}</div>` + p("small", B.family);
-const wedding = `<div class="fn write">${esc(DATA.weddingTitle)}</div>` + `<img class="melap-image" src="images/darshil-jeel-hast-melap.jpg" alt="Darshil and Jeel seated for their Hast Melap ceremony">` + p("big", longDay(DATA.date)) + p("small", DATA.weddingNote || clock(DATA.time)) + p("small gap", DATA.venue.name);
+const wedding = `<div class="melap-hero"><img class="melap-image" src="images/darshil-jeel-hast-melap.jpg" alt="Darshil and Jeel seated for their Hast Melap ceremony"><div class="melap-overlay"><div class="fn write">${esc(DATA.weddingTitle)}</div>` + p("big", longDay(DATA.date)) + p("small", DATA.weddingNote || clock(DATA.time)) + p("small gap", DATA.venue.name) + `</div></div>`;
 const SCENES = [
   { at: [0, .25],       cards: [""] },
   { at: [3.65, 3.95],   cards: [p("hi", DATA.shloka) + ""] },
   { at: [6.9, 7.2],    cards: [blessed && `<div class="bless">${blessed}${p("small gap", DATA.invite)}</div>`, couple].filter(Boolean) },
   { at: [10.17, 10.75], cards: D.list, two: D.two },
   { at: [13.96, 15.3],  cards: N.list, two: N.two, night: 1 },
-  { at: [17.5, 17.6],   cards: [wedding, ...R.list], two: R.two, night: 1 }
+  { at: [17.5, 17.6],   cards: [wedding, ...R.list], two: R.two, night: 1, melap: 1 }
 ];
 const stage = $("stage"), film = { t: 0 }, HOLD = 78, PACE = 46; // screen-percent of scroll per card, and per second of film
 gsap.registerPlugin(ScrollTrigger); ScrollTrigger.config({ ignoreMobileResize: true });
@@ -159,7 +163,7 @@ SCENES.forEach((s, i) => {
   if (s.cards.length) { tl.to(film, { t: s.at[1], duration: hold }, y); last = s.at[1]; }
   if (i) s.cards.forEach((html, k) => {
     const el = document.createElement("div"), at = y + k * HOLD, end = i === SCENES.length - 1 && k === s.cards.length - 1;
-    el.className = "card" + (s.night ? " night" : "") + (s.two ? " two" : ""); el.innerHTML = html; stage.append(el);
+    el.className = "card" + (s.night ? " night" : "") + (s.two ? " two" : "") + (s.melap && k === 0 ? " melap" : ""); el.innerHTML = html; stage.append(el);
     tl.set(el, { visibility: "visible" }, at - 16).fromTo(el, { opacity: 0 }, { opacity: 1, duration: 10 }, at - 16);
     const kids = [...el.children];
     tl.fromTo(kids, { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 12, stagger: 2.5, ease: "power2.out" }, at - 14);
