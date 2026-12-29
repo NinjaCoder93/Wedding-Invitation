@@ -36,6 +36,11 @@ body{font:17px/1.55 Marcellus,"Tiro Devanagari Hindi",Georgia,serif;color:var(--
 .melap-hero{position:absolute;inset:0;overflow:hidden}
 .melap-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;padding:0 24px calc(env(safe-area-inset-bottom) + 12svh);color:var(--cream);background:linear-gradient(transparent 45%,rgba(44,20,38,.78) 100%);text-shadow:0 2px 10px rgba(44,20,38,.75)}
 .melap-overlay .fn{color:#ffd894}
+.event-hero{position:absolute;inset:0;overflow:hidden}
+.event-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.event-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,246,230,.94),rgba(255,246,230,.78) 24%,rgba(255,246,230,.08) 48%,transparent 60%)}
+.event-copy{position:absolute;z-index:1;top:calc(env(safe-area-inset-top) + 7svh);left:20px;right:20px;text-align:center;color:var(--wine);text-shadow:0 1px 5px rgba(255,246,230,.55)}
+.event-copy .fn{color:var(--rani)}
 .small{font-size:clamp(15px,calc(var(--t)*.042),18px);text-wrap:balance}.bless .big{font-size:clamp(20px,calc(var(--t)*.055),28px)}.bless p{max-width:270px;margin-inline:auto}.bless .gap{margin-top:9px}.gap{margin-top:12px}
 .two .fn{font-size:clamp(38px,calc(var(--t)*.11),60px)}
 .hint{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 13svh);text-align:center}
@@ -140,7 +145,15 @@ $("mono").textContent = `${[...A.name][0]} & ${[...B.name][0]}`;
 /* 1. cards: every scene of the film has a resting place [from, to] in seconds */
 const sceneOf = f => f.scene || (/reception|after ?party|vidaa?i|griha/i.test(f.name) ? "after"
   : /haldi|meh[ea]?n?di|pu?o?ja|poojan|tilak|chaak|mayra|bhaat|mandap|ganesh/i.test(f.name) || (f.time && f.time < "17:00") ? "day" : "night");
-const fnHtml = (f, n) => `<div class="fn write">${esc(f.name)}</div>` + p("big", longDay(f.date)) + p("small", [clock(f.time), f.place].filter(Boolean).join(", ")) + (n > 1 ? "" : p("small", f.dress && `${W.dress}: ${f.dress}`));
+const eventScene = f => /engagement|ring/i.test(f.name) ? ["engagement", "images/engagement-scene.svg", "A couple exchanging rings beneath a flower-covered palace arch"]
+  : /jaan\s*agman|baraat/i.test(f.name) ? ["jaan-agman", "images/jaan-agman-scene.svg", "The groom arrives on horseback through the decorated haveli gates"] : null;
+const fnHtml = (f, n) => {
+  const scene = eventScene(f), details = p("big", longDay(f.date)) + p("small", [clock(f.time), f.place].filter(Boolean).join(", "));
+  return scene
+    ? `<div class="event-hero ${scene[0]}"><img src="${scene[1]}" alt="${scene[2]}"><div class="event-copy"><div class="fn write">${esc(f.name)}</div>${details}</div></div>`
+      + (n > 1 ? "" : p("small", f.dress && `${W.dress}: ${f.dress}`))
+    : `<div class="fn write">${esc(f.name)}</div>${details}` + (n > 1 ? "" : p("small", f.dress && `${W.dress}: ${f.dress}`));
+};
 const fnCards = s => { const l = DATA.functions.filter(f => sceneOf(f) === s), n = l.length > 4 ? 2 : 1, out = [];
   for (let i = 0; i < l.length; i += n) out.push(l.slice(i, i + n).map(f => fnHtml(f, n)).join('<div class="gap"></div>')); return { list: out, two: n > 1 }; };
 const D = fnCards("day"), N = fnCards("night"), R = fnCards("after");
